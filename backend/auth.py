@@ -43,7 +43,7 @@ REQUESTS_FILE = HERE / "requests.json"   # access requests awaiting approval
 DEFAULT_ADMIN = "admin@slr.lk"
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
-COOKIE = "slrgat_session"
+COOKIE = "traindelay_session"   # own name: browsers share cookies across ports, and researchtest uses slrgat_session
 SESSION_TTL = 8 * 3600              # normal sign-in: one working shift
 REMEMBER_TTL = 30 * 24 * 3600       # "keep me signed in"
 PBKDF2_ITER = 240_000

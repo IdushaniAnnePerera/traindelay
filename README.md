@@ -5,6 +5,11 @@
 > dashboard opens in **Demo clock** mode — the clock starts at 15:30 and runs
 > ×10, so the afternoon services are moving whenever it is opened. Switch to
 > Live, or change the start time and speed, under **Settings → Clock & demo mode**.
+>
+> Run it on **port 8001** so it can run next to researchtest (port 8000):
+> `cd backend` then `python -m uvicorn main:app --port 8001`, and open
+> <http://127.0.0.1:8001>. The two apps keep separate sign-ins (cookie
+> `traindelay_session`) and separate browser settings (`traindelay.*`).
 
 Operational front end for *Graph Neural Networks for Delay Propagation in a
 Low-Density Railway Corridor* (Sri Lanka Main Line UP, Colombo Fort →
