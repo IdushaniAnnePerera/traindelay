@@ -43,6 +43,8 @@ REQUESTS_FILE = HERE / "requests.json"   # access requests awaiting approval
 DEFAULT_ADMIN = "admin@slr.lk"
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
+# running on a public host (Hugging Face sets SPACE_ID in every Space)
+HOSTED = bool(os.environ.get("SPACE_ID") or os.environ.get("SLRGAT_PUBLIC"))
 COOKIE = "traindelay_session"   # own name: browsers share cookies across ports, and researchtest uses slrgat_session
 SESSION_TTL = 8 * 3600              # normal sign-in: one working shift
 REMEMBER_TTL = 30 * 24 * 3600       # "keep me signed in"
@@ -170,6 +172,10 @@ def ensure_default_user() -> None:
         _migrate()
         return
     email = norm_email(os.environ.get("SLRGAT_ADMIN_EMAIL", DEFAULT_ADMIN))
+    if HOSTED and not os.environ.get("SLRGAT_ADMIN_PASSWORD"):
+        # online, a default password is an open door: refuse to start
+        raise RuntimeError("Set the SLRGAT_ADMIN_PASSWORD secret before publishing; "
+                           "the default administrator password is only for local use.")
     pw = os.environ.get("SLRGAT_ADMIN_PASSWORD", "railway123")
     _save({email: dict(name="Administrator", hash=_hash(pw), role="admin",
                        created=int(time.time()))})
