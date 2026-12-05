@@ -1,0 +1,18 @@
+# Render Blueprint: New -> Blueprint -> pick this repository.
+# Render asks for SLRGAT_ADMIN_PASSWORD once; the site refuses to start without it.
+services:
+  - type: web
+    name: traindelay
+    runtime: docker
+    plan: free
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: SLRGAT_PUBLIC
+        value: "1"
+      - key: SLRGAT_SECRET
+        generateValue: true
+      - key: SLRGAT_ADMIN_PASSWORD
+        sync: false
+      - key: OMP_NUM_THREADS
+        value: "1"

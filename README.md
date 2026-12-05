@@ -21,6 +21,14 @@ short_description: GNN train delay forecaster, Colombo Fort to Rambukkana
 > `cd backend` then `python -m uvicorn main:app --port 8001`, and open
 > <http://127.0.0.1:8001>. The two apps keep separate sign-ins (cookie
 > `traindelay_session`) and separate browser settings (`traindelay.*`).
+>
+> **Online (Render, free plan).** `render.yaml` describes the service: on
+> render.com choose **New → Blueprint**, pick this repository and enter the
+> admin password when asked (`SLRGAT_ADMIN_PASSWORD`; the site will not start
+> online without it). Every push to `main` redeploys. The free plan sleeps
+> after 15 minutes without visitors (about a minute to wake) and its storage is
+> wiped on every restart or deploy — approved accounts, password changes and
+> reported delays are lost; only the admin account returns.
 
 Operational front end for *Graph Neural Networks for Delay Propagation in a
 Low-Density Railway Corridor* (Sri Lanka Main Line UP, Colombo Fort →
