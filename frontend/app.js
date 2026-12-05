@@ -22,7 +22,7 @@ const S = {
   info: null, route: null, hist: null, live: null, liveKey: "", date: null,
   sel: new Set(), touched: false, focus: null, page: null, lastMin: -1,
   cfg: Object.assign({ ontime: 5, crit: 15, home: "summary" }, store.get("cfg", {})),
-  clock: Object.assign({ mode: "live", start: 930, speed: 10, at: 930, t0: 0, paused: false }, store.get("clock", {})),
+  clock: Object.assign({ mode: "demo", start: 930, speed: 10, at: 930, t0: 0, paused: false }, store.get("clock", {})),
   draft: null, editing: null, me: null, opr: null, oprKey: "",
   q: { no: "", time: "", day: "today" },          // Trains page search
   h: { days: null, date: null, day: null, train: null },
@@ -1009,6 +1009,13 @@ async function loadCredits() {
 /* =============================================================== init */
 (async function init() {
   S.date = todayISO();
+  /* this copy is a demonstration: it opens in Demo clock mode (15:30, ×10).
+     A demo that never started, or has run past the evening services, starts
+     again from its start time; a paused demo stays where it was paused. */
+  { const c = S.clock;
+    if (c.mode === "demo" && !c.paused && (!c.t0 || nowF() >= 21 * 60)) {
+      Object.assign(c, { at: c.start, t0: Date.now() }); saveClock();
+    } }
   tick(); setInterval(tick, 1000);
   api("/api/auth/me").then((m) => {
     S.me = m; $("whoami").textContent = "· " + (m.name || m.user);

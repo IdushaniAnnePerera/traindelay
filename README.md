@@ -1,5 +1,11 @@
 # SLR-GAT — Delay Forecaster
 
+> **Demo copy.** This repository is the demonstration copy of
+> [researchtest](https://github.com/IdushaniAnnePerera/researchtest). The
+> dashboard opens in **Demo clock** mode — the clock starts at 15:30 and runs
+> ×10, so the afternoon services are moving whenever it is opened. Switch to
+> Live, or change the start time and speed, under **Settings → Clock & demo mode**.
+
 Operational front end for *Graph Neural Networks for Delay Propagation in a
 Low-Density Railway Corridor* (Sri Lanka Main Line UP, Colombo Fort →
 Rambukkana).
