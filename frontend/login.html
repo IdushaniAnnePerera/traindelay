@@ -409,6 +409,7 @@
     try {
       await post("/api/auth/login", { email, password: pass.value, remember: $("remember").checked });
       $("submit").querySelector(".btntext").textContent = "Welcome";
+      try { localStorage.setItem("traindelay.signedin", "1"); } catch { /* private mode */ }   // dashboard opens a fresh demo
       location.replace("/");
     } catch (err) {
       showError("err", offline(err.message)); pass.select();

@@ -13,9 +13,11 @@ const TYPE_IMG = { express: "express", "semi-express": "semi-express", slow: "sl
 const WD = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MAIN = [1, 2, 9, 15, 20, 26, 32, 34, 38];
 
+/* own prefix: the demo copy must not pick up settings researchtest saved in
+   the same browser (both run at 127.0.0.1:8000, so they share localStorage) */
 const store = {
-  get(k, d) { try { const v = localStorage.getItem("slrgat." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("slrgat." + k, JSON.stringify(v)); } catch { /* private mode */ } },
+  get(k, d) { try { const v = localStorage.getItem("traindelay." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("traindelay." + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 
 const S = {
@@ -1009,11 +1011,15 @@ async function loadCredits() {
 /* =============================================================== init */
 (async function init() {
   S.date = todayISO();
-  /* this copy is a demonstration: it opens in Demo clock mode (15:30, ×10).
-     A demo that never started, or has run past the evening services, starts
-     again from its start time; a paused demo stays where it was paused. */
+  /* this copy is a demonstration: every sign-in opens a fresh Demo clock at
+     its start time (15:30, ×10 unless changed in Settings). Reloading while
+     signed in keeps the current mode; a demo that never started or has run
+     past the evening services starts again; a paused demo stays paused. */
   { const c = S.clock;
-    if (c.mode === "demo" && !c.paused && (!c.t0 || nowF() >= 21 * 60)) {
+    let fresh = false;
+    try { fresh = localStorage.getItem("traindelay.signedin") === "1"; localStorage.removeItem("traindelay.signedin"); } catch { /* private mode */ }
+    if (fresh) Object.assign(c, { mode: "demo", paused: false });
+    if (c.mode === "demo" && (fresh || (!c.paused && (!c.t0 || nowF() >= 21 * 60)))) {
       Object.assign(c, { at: c.start, t0: Date.now() }); saveClock();
     } }
   tick(); setInterval(tick, 1000);
