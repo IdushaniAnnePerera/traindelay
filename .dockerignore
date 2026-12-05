@@ -1,0 +1,11 @@
+.git
+**/__pycache__
+*.py[cod]
+.env
+.venv
+venv
+backend/users.json
+backend/.secret
+backend/revoked.json
+backend/requests.json
+backend/state

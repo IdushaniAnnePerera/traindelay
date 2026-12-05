@@ -1,3 +1,14 @@
+---
+title: SLR-GAT Train Delay Demo
+emoji: 🚆
+colorFrom: red
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: GNN train delay forecaster, Colombo Fort to Rambukkana
+---
+
 # SLR-GAT — Delay Forecaster
 
 > **Demo copy.** This repository is the demonstration copy of

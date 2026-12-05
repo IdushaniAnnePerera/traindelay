@@ -106,6 +106,15 @@ class LoginIn(BaseModel):
     remember: bool = False
 
 
+def _cookie_kw(request: Request) -> dict:
+    """Cookie flags. Over https the cookie is SameSite=None; Secure so signing
+    in also works when the page is shown inside another site's frame (the
+    Hugging Face Space page embeds the app). Locally it stays Lax over http."""
+    if request.url.scheme == "https":
+        return dict(httponly=True, samesite="none", secure=True, path="/")
+    return dict(httponly=True, samesite="lax", secure=False, path="/")
+
+
 def _ip(request: Request) -> str:
     return request.client.host if request.client else "?"
 
@@ -125,8 +134,7 @@ def login(body: LoginIn, request: Request, response: Response):
     response.set_cookie(
         auth.COOKIE, auth.make_token(email, ttl),
         max_age=ttl if body.remember else None,   # session cookie otherwise
-        httponly=True, samesite="lax", path="/",
-        secure=request.url.scheme == "https")
+        **_cookie_kw(request))
     return {"user": email}
 
 
@@ -152,7 +160,7 @@ def request_access(body: AccessIn, request: Request):
 @app.post("/api/auth/logout")
 def logout(request: Request, response: Response):
     auth.revoke(request.cookies.get(auth.COOKIE))
-    response.delete_cookie(auth.COOKIE, path="/", httponly=True, samesite="lax")
+    response.delete_cookie(auth.COOKIE, **_cookie_kw(request))
     return {"ok": True}
 
 
@@ -161,7 +169,7 @@ def logout_form(request: Request):
     """Plain form POST from the dashboard's Sign out button — works without JS."""
     auth.revoke(request.cookies.get(auth.COOKIE))
     resp = RedirectResponse("/login", status_code=303)
-    resp.delete_cookie(auth.COOKIE, path="/", httponly=True, samesite="lax")
+    resp.delete_cookie(auth.COOKIE, **_cookie_kw(request))
     resp.headers["Cache-Control"] = "no-store"
     return resp
 
